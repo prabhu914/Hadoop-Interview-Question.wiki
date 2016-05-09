@@ -1,6 +1,6 @@
 Welcome to the Hadoop-Interview-Question wiki!
 
-1)Hive Updates?
+**1)Hive Updates?**
 
 a) hive update are supported from Hive 0.14 version onwards.
      
@@ -12,18 +12,21 @@ Partition and bucket columns cannot be updated.
 Query vectorization is automatically disabled for UPDATE statements. However, updated tables can still be queried using vectorization.
 Subqueries are not allowed on the right side of the SET statement.
 
-2)Hive Delete?
+**2)Hive Delete?**
+
 a) From hive .14 vesrion we have delete option available
 
 delete from tablename where expression
 delete from employee where name=prabhu;
 
 
-3)Hive direct values insert? (INSERT ... VALUES Statement)
+**3)Hive direct values insert? (INSERT ... VALUES Statement)**
+
 a) these option is also available from hive .14 version onwards
 INSERT INTO TABLE students VALUES ('fred flintstone', 35, 1.28), ('barney rubble', 32, 2.32); 
 
 --->Additionally, every insert/update/delete statement in Hive creates its own delta file. As these delta files start to pile up the query performance against the Hive table degrades. Hive does include a process that compacts these delta files periodically. 
+
 --->Running compactions more frequently can alleviate the delta file problem, but compactions also take cluster resources and have a negative impact on Hadoop performance.
 
 Updates can only be performed on tables that support ACID(Atomicity Consistency Isolation Durability)
@@ -56,7 +59,8 @@ Major : Rewrites one or more delta files and the base file as a new base file fo
 By default, Hive automatically compacts delta and base files at regular intervals. However, Hadoop administrators can configure automatic compactions, as well as perform manual compactions of base and delta files using the following configuration parameters in hive-site.xml.
 
 
------>4)Bulk updates in hive?
+**----->4)Bulk updates in hive?**
+
 Customer has a number of tables they are exporting from their production DB into Hive staging (external) tables using Sqoop. The exports will only contain newly inserted or updated records which we control through the Sqoop commands. We will then move this data from the staging tables into the Hive managed (ORC format) tables.
 Customer table base table...
 Because the update command doesn't support subqueries, we are instead using the delete command which does support subqueries to identify records from the staging set that are updates and delete these from the main table. We then apply an "insert into" to bring in the new records and also "apply" the updates.
