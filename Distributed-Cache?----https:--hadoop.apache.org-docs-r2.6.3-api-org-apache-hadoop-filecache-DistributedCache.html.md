@@ -1,4 +1,5 @@
 How to enable Distributed Cache in MR?
+
 A)DistributedCache is a facility provided by the Map-Reduce framework to cache files (text, archives, jars etc.) needed by applications.
 --->Distributed cache copies files to every node before MR executing the task.So, When ever the MR task executed it will directly access the file. 
 
