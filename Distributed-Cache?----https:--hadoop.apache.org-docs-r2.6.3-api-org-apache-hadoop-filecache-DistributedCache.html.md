@@ -7,8 +7,11 @@ A)DistributedCache is a facility provided by the Map-Reduce framework to cache f
 Applications specify the files, via urls (hdfs:// or http://) to be cached via the **_**JobConf**_**. The DistributedCache assumes that the files specified via urls are already present on the FileSystem at the path specified by the url and are accessible by every machine in the cluster.
 
 DistributedCache can be used to distribute simple, read-only data/text files and/or more complex types such as archives, jars etc. 
+
 **Archives** (zip, tar and tgz/tar.gz files) are un-archived at the slave nodes. 
+
 **Jars** may be optionally added to the **classpath** of the tasks, a rudimentary software distribution mechanism. 
+
 **Files** have execution permissions. 
 
 // Setting up the cache for the application
@@ -56,8 +59,6 @@ DistributedCache can be used to distribute simple, read-only data/text files and
        }
      }
      
-
-
 
 JobConf is the primary interface for a user to describe a map-reduce job to the Hadoop framework for execution. The framework tries to faithfully execute the job as-is described by JobConf,
 
