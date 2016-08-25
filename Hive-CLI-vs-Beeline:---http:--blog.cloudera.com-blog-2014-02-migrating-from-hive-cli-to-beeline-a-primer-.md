@@ -44,3 +44,5 @@ It gives better support for JDBC/ODBC.
 This is not compatible with old HiveServer1
 
 To configure beeline over HiveServer2 you need some extra configuration.
+
+
