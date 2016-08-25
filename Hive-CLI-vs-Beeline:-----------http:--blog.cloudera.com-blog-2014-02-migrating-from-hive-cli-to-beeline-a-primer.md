@@ -1,4 +1,4 @@
- http:  blog.cloudera.com blog 2014 02 migrating from hive cli to beeline a primer
+http:  blog.cloudera.com blog 2014 02 migrating from hive cli to beeline a primer
 
 http://toodey.com/2015/07/25/what-is-beeline-in-latest-hiveserver2-difference-between-hiveserver1-and-hiveserver2/
 
