@@ -1,4 +1,6 @@
-How to enable Distributed Cache in MR?
+ https:  hadoop.apache.org docs r2.6.3 api org apache hadoop filecache DistributedCache.html
+
+**How to enable Distributed Cache in MR?**
 
 A)DistributedCache is a facility provided by the Map-Reduce framework to cache files (text, archives, jars etc.) needed by applications.
 
@@ -65,3 +67,33 @@ JobConf is the primary interface for a user to describe a map-reduce job to the 
 JobConf typically specifies the Mapper, combiner (if any), Partitioner, Reducer, InputFormat and OutputFormat implementations to be used etc.
 
 Optionally JobConf is used to specify other advanced facets of the job such as Comparators to be used, files to be put in the DistributedCache, whether or not intermediate and/or job outputs are to be compressed (and how), debugability via user-provided scripts ( setMapDebugScript(String)/setReduceDebugScript(String)), for doing post-processing on task logs, task's stdout, stderr, syslog. and etc.
+
+
+**HCatlog:-**
+
+In short, HCatalog opens up the hive metadata to other mapreduce tools. Every mapreduce tools has its own notion about HDFS data (example Pig sees the HDFS data as set of files, Hive sees it as tables). With having table based abstraction, HCatalog supported mapreduce tools do not need to care about where the data is stored, in which format and storage location (HBase or HDFS).
+
+We do get the facility of WebHcat to submit jobs in an RESTful way if you configure webhcat along Hcatalog.
+
+I have a table in hive ,TABLE NAME is STUDENT which is stored in one of the HDFS location:
+
+neethu  90
+malini  90
+sunitha 98
+mrinal  56
+ravi    90
+joshua  8
+
+Now suppose I want to load this table to pig for further transformation of data, In this scenario I can use HCATALOG:
+
+When using table information from the Hive metastore with Pig, add the -useHCatalog option when invoking pig:
+
+pig -useHCatalog
+
+(you may want to export HCAT_HOME 'HCAT_HOME=/usr/lib/hive-hcatalog/')
+
+Now loading this table to pig: A = LOAD 'student' USING org.apache.hcatalog.pig.HCatLoader();
+
+Now you have loaded the table to pig.To check the schema , just do a DESCRIBE on the relation.
+
+DESCRIBE A
