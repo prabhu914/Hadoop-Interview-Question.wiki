@@ -55,6 +55,7 @@ For executing hive update we need to set below commands in hive-site.xml
 Hive stores data in base files that cannot be updated by HDFS. Instead, Hive creates a set of delta files for each transaction that alters a table or partition and stores them in a separate delta directory. Occasionally, Hive compacts, or merges, the base and delta files. Hive performs all compactions in the background without affecting concurrent reads and writes of Hive clients. There are two types of compactions:
 
 Minor : Rewrites a set of delta files to a single delta file for a bucket.
+
 Major : Rewrites one or more delta files and the base file as a new base file for a bucket.
 
 By default, Hive automatically compacts delta and base files at regular intervals. However, Hadoop administrators can configure automatic compactions, as well as perform manual compactions of base and delta files using the following configuration parameters in hive-site.xml.
