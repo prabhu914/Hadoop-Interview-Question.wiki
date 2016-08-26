@@ -17,6 +17,7 @@ Subqueries are not allowed on the right side of the SET statement.
 a) From hive .14 vesrion we have delete option available
 
 delete from tablename where expression
+
 delete from employee where name=prabhu;
 
 
