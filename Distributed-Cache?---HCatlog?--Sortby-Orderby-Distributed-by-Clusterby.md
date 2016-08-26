@@ -97,3 +97,14 @@ Now loading this table to pig: A = LOAD 'student' USING org.apache.hcatalog.pig.
 Now you have loaded the table to pig.To check the schema , just do a DESCRIBE on the relation.
 
 DESCRIBE A
+
+
+**Explain about SORT BY, ORDER BY, DISTRIBUTE BY and CLUSTER BY in Hive.**
+
+SORT BY – Data is ordered at each of ‘N’ reducers where the reducers can have overlapping range of data.
+
+ORDER BY- This is similar to the ORDER BY in SQL where total ordering of data takes place by passing it to a single reducer.
+
+DISTRUBUTE BY – It is used to distribute the rows among the reducers. Rows that have the same distribute by columns will go to the same reducer.
+
+CLUSTER BY- It is a combination of DISTRIBUTE BY and SORT BY where each of the N reducers gets non overlapping range of data which is then sorted by those ranges at the respective reducers.
