@@ -88,3 +88,9 @@ WITH DEFERRED REBUILD
 The org.apache.hadoop.hive.ql.index.compact.CompactIndexHandler’ line specifies that a built in CompactIndexHandler will act on the created index, which means we are creating a compact index for the table.
 
 The WITH DEFERRED REBUILD statement should be present in the created index because we need to alter the index in later stages using this statement.
+
+This syntax will create an index for our table, but to complete the creation, we need to complete the REBUILD statement. For this to happen, we need to add one more alter statement. A MapReduce job will be launched and the index creation is now completed.
+
+ALTER INDEX index_nam on table_name REBUILD;
+
+**This ALTER statement will complete our REBUILDED index creation for the table.**
