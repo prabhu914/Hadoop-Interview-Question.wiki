@@ -58,7 +58,7 @@ So if we maintain indexes, it will be easier for Hive query to look into the ind
 
 Indexes are maintained in a separate table in Hive so that it won’t affect the data inside the table, which contains the data. Another major advantage for indexing in Hive is that indexes can also be partitioned depending on the size of the data we have.
 
-When to use Indexing?
+**When to use Indexing?**
 
 Indexing can be use under the following circumstances:
 
@@ -67,4 +67,24 @@ If the query execution is more amount of time than you expected.
 If a speedy query execution is required.
 When building a data model.
 
+**Differences between Compact and Bitmap Indexing**
 
+The main difference is the storing of the mapped values of the rows in the different blocks. When the data inside a Hive table is stored by default in the HDFS, they are distributed across the nodes in a cluster. There needs to be a proper identification of the data, like the data in block indexing. This data will be able to identity which row is present in which block, so that when a query is triggered it can go directly into that block. So, while performing a query, it will first check the index and then go directly into that block.
+
+Compact indexing stores the pair of indexed column’s value and its blockid.
+
+Bitmap indexing stores the combination of indexed column value and list of rows as a bitmap.
+
+**Example:**
+
+CREATE INDEX index_name
+ 
+ON TABLE table_name (columns,....)
+ 
+AS 'org.apache.hadoop.hive.ql.index.compact.CompactIndexHandler'
+ 
+WITH DEFERRED REBUILD
+
+The org.apache.hadoop.hive.ql.index.compact.CompactIndexHandler’ line specifies that a built in CompactIndexHandler will act on the created index, which means we are creating a compact index for the table.
+
+The WITH DEFERRED REBUILD statement should be present in the created index because we need to alter the index in later stages using this statement.
