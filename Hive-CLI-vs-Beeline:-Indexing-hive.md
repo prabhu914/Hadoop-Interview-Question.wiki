@@ -91,6 +91,6 @@ The WITH DEFERRED REBUILD statement should be present in the created index becau
 
 This syntax will create an index for our table, but to complete the creation, we need to complete the REBUILD statement. For this to happen, we need to add one more alter statement. A MapReduce job will be launched and the index creation is now completed.
 
-ALTER INDEX index_nam on table_name REBUILD;
+ALTER INDEX index_name on table_name REBUILD;
 
 **This ALTER statement will complete our REBUILDED index creation for the table.**
