@@ -52,6 +52,10 @@ To configure beeline over HiveServer2 you need some extra configuration.
 
 **Indexing**
 
+The goal of Hive indexing is to improve the speed of query lookup on certain columns of a table. Without an index, queries with predicates like 'WHERE tab1.col1 = 10' load the entire table or partition and process all the rows. But if an index exists for col1, then only a portion of the file needs to be loaded and processed.
+
+The improvement in query speed that an index can provide comes at the cost of additional processing to create the index and disk space to store the index.
+
  whenever we perform a query on a table that has an index, there is no need for the query to scan all the rows in the table. Further, it checks the index first and then goes to the particular column and performs the operation.
 
 So if we maintain indexes, it will be easier for Hive query to look into the indexes first and then perform the needed operations within less amount of time.
