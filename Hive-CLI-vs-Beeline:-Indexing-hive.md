@@ -50,3 +50,21 @@ This is not compatible with old HiveServer1
 To configure beeline over HiveServer2 you need some extra configuration.
 
 
+**Indexing**
+
+ whenever we perform a query on a table that has an index, there is no need for the query to scan all the rows in the table. Further, it checks the index first and then goes to the particular column and performs the operation.
+
+So if we maintain indexes, it will be easier for Hive query to look into the indexes first and then perform the needed operations within less amount of time.
+
+Indexes are maintained in a separate table in Hive so that it won’t affect the data inside the table, which contains the data. Another major advantage for indexing in Hive is that indexes can also be partitioned depending on the size of the data we have.
+
+When to use Indexing?
+
+Indexing can be use under the following circumstances:
+
+If the dataset is very large.
+If the query execution is more amount of time than you expected.
+If a speedy query execution is required.
+When building a data model.
+
+
