@@ -16,5 +16,5 @@ There are multiple chunks of data in HDFS. Using Inputformat API(Hadoop`s) framw
 Logical division of data means it doesnt contains the data, when they need the data it gets data from the chunks(Physical division).
 
 
-Spark Streaming receives live input data streams and divides the data into batches, which are then processed by the Spark engine to generate the final stream of results in batches. 1. Go to Hue and Log in with your credentials.
+Spark Streaming receives live input data streams and divides the data into batches, which are then processed by the Spark engine to generate the final stream of results in batches. 
 
