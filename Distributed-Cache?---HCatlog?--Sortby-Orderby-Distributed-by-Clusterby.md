@@ -71,6 +71,7 @@ Optionally JobConf is used to specify other advanced facets of the job such as C
 
 **HCatlog:-**
 
+
 In short, HCatalog opens up the hive metadata to other mapreduce tools. Every mapreduce tools has its own notion about HDFS data (example Pig sees the HDFS data as set of files, Hive sees it as tables). With having table based abstraction, HCatalog supported mapreduce tools do not need to care about where the data is stored, in which format and storage location (HBase or HDFS).
 
 We do get the facility of WebHcat to submit jobs in an RESTful way if you configure webhcat along Hcatalog.
